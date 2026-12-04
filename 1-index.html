@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار الفصل ٣ التفاعلي – الصف السادس</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:#e8f6ee;color:#12332a;font-weight:700;font-size:20px;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:10px 12px 40px}
+header{background:linear-gradient(135deg,#0c8f5b,#10b36e);color:#fff;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 #086b44}
+header .num{background:#fff;color:#0c8f5b;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;flex:none}
+header h1{font-size:26px;margin:0;font-weight:900}
+header small{display:block;font-size:15px;opacity:.95;font-weight:700}
+.bar{height:14px;background:#cfe9db;border-radius:8px;margin:12px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#f5a300;width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:17px;color:#2a5a49}
+.card{background:#fff;border-radius:18px;padding:16px;margin-top:10px;box-shadow:0 3px 0 #bfe0cf}
+.head{display:inline-block;background:#fff3d1;color:#8a5a00;border-radius:10px;padding:2px 12px;font-size:16px;margin-bottom:6px}
+.qn{display:inline-flex;width:40px;height:40px;border-radius:50%;background:#c0392b;color:#fff;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin-left:8px;vertical-align:middle}
+.qt{font-size:22px;font-weight:800}
+.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:900}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.g{grid-template-columns:1fr 1fr}
+.opt{border:3px solid #9fd3b9;background:#f6fffa;border-radius:14px;padding:10px 12px;font:inherit;font-size:24px;font-weight:900;color:#12332a;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px}
+.opt:active{transform:scale(.98)}
+.opt .l{background:#0c8f5b;color:#fff;border-radius:8px;min-width:30px;height:30px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.opt.ok{background:#c9f5d9;border-color:#13a45f}
+.opt.bad{background:#ffd9d4;border-color:#d93a2b}
+.opt.dis{pointer-events:none}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:20px}
+.fb.ok{background:#c9f5d9;border:3px solid #13a45f}
+.fb.bad{background:#ffe3df;border:3px solid #d93a2b}
+.fb b.t{display:block;font-size:24px;font-weight:900;margin-bottom:4px}
+.btn{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;background:#f5a300;color:#3b2600;font:inherit;font-size:24px;font-weight:900;padding:12px;box-shadow:0 4px 0 #b97800;cursor:pointer}
+.btn.green{background:#10b36e;color:#fff;box-shadow:0 4px 0 #086b44}
+.btn.ghost{background:#fff;color:#0c8f5b;border:3px solid #0c8f5b;box-shadow:none}
+table.t{border-collapse:collapse;margin:8px auto;font-size:22px}
+table.t td,table.t th{border:2px solid #0c8f5b;padding:4px 14px;text-align:center}
+table.t th{background:#10b36e;color:#fff}
+input.name{width:100%;font:inherit;font-size:22px;padding:10px;border:3px solid #9fd3b9;border-radius:12px;margin-top:8px}
+svg{max-width:100%;height:auto}
+.big{font-size:56px;font-weight:900;color:#0c8f5b;text-align:center}
+.fig{text-align:center;margin-top:8px}
+.tag{font-size:15px;color:#5b7f70}
+.mini{font-size:16px;color:#2a5a49}
+.stars{font-size:40px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="num">٣</div><div><h1>اختبار الفصل ٣</h1><small>العبارات الجبرية والمعادلات · الصف السادس · معلم المادة: عبدالرحمن الغزالي</small></div></header>
+<div id="app"></div>
+</div>
+<script>
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=s=>String(s).replace(/(\d)\.(?=\d)/g,'$1٫').replace(/\d/g,d=>AR[d]);
+const E=s=>'<span class="eq">'+s+'</span>';
+// ---------- graphs ----------
+function graph(m,b,o={},size=150,labels=false){
+  const x0=o.x0??-5,x1=o.x1??5,y0=o.y0??-5,y1=o.y1??5,sx=o.sx??1,sy=o.sy??1,pts=o.pts||[];
+  const P=labels?22:6,W=size,H=size,iw=W-2*P,ih=H-2*P;
+  const X=x=>P+(x-x0)/(x1-x0)*iw,Y=y=>P+(y1-y)/(y1-y0)*ih;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  s+=`<defs><clipPath id="c${size}${labels?1:0}"><rect x="${P}" y="${P}" width="${iw}" height="${ih}"/></clipPath></defs>`;
+  for(let x=x0;x<=x1+1e-9;x+=sx)s+=`<line x1="${X(x)}" y1="${P}" x2="${X(x)}" y2="${H-P}" stroke="#cfe3d9" stroke-width="1"/>`;
+  for(let y=y0;y<=y1+1e-9;y+=sy)s+=`<line x1="${P}" y1="${Y(y)}" x2="${W-P}" y2="${Y(y)}" stroke="#cfe3d9" stroke-width="1"/>`;
+  const ax=Math.min(Math.max(0,x0),x1),ay=Math.min(Math.max(0,y0),y1);
+  s+=`<line x1="${X(ax)}" y1="${P}" x2="${X(ax)}" y2="${H-P}" stroke="#333" stroke-width="2"/><line x1="${P}" y1="${Y(ay)}" x2="${W-P}" y2="${Y(ay)}" stroke="#333" stroke-width="2"/>`;
+  if(labels){
+    for(let x=x0;x<=x1+1e-9;x+=sx){if(x!==ax)s+=`<text x="${X(x)}" y="${Y(ay)+15}" font-size="12" text-anchor="middle" fill="#333">${ar(x)}</text>`}
+    for(let y=y0;y<=y1+1e-9;y+=sy){if(y!==ay)s+=`<text x="${X(ax)-5}" y="${Y(y)+4}" font-size="12" text-anchor="end" fill="#333">${ar(y)}</text>`}
+    s+=`<text x="${W-P+2}" y="${Y(ay)-4}" font-size="14" font-weight="900" fill="#c0392b">س</text><text x="${X(ax)+6}" y="14" font-size="14" font-weight="900" fill="#c0392b">ص</text>`;
+  }
+  s+=`<g clip-path="url(#c${size}${labels?1:0})"><line x1="${X(x0)}" y1="${Y(m*x0+b)}" x2="${X(x1)}" y2="${Y(m*x1+b)}" stroke="#e8590c" stroke-width="3.5" stroke-linecap="round"/>`;
+  for(const [px,py] of pts)s+=`<circle cx="${X(px)}" cy="${Y(py)}" r="${labels?4.5:3.5}" fill="#0c8f5b"/>`;
+  s+='</g></svg>';return s;
+}
+const G=(m,b)=>graph(m,b,{},150,false);
+const tbl=(a,b,n1='س',n2='ص')=>`<table class="t"><tr><th>${n1}</th>${a.map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>${n2}</th>${b.map(v=>`<td>${v}</td>`).join('')}</tr></table>`;
+const pts4=(m,b)=>[-2,-1,0,1,2].map(x=>[x,m*x+b]);
+function lineEx(eqn,m,b){
+  const xs=[-1,0,1,2];
+  return `نختار قيمًا لـ س ونحسب ص من المعادلة ${E(eqn)}:`+tbl(xs.map(ar).map(x=>x.replace('-','−')),xs.map(x=>ar(m*x+b).replace('-','−')))+`نرسم هذه النقاط ونصل بينها بخط مستقيم. الرسم الصحيح هو الذي يمر بها.`;
+}
+function graphPart(prompt,eqn,m,b,dist,corr,fig){
+  const all=dist.slice();all.splice(corr,0,[m,b]);
+  return {p:prompt,fig,type:'graph',opts:all.map(d=>G(d[0],d[1])),c:corr,
+    exHTML:()=>lineEx(eqn,m,b)+`<div class="fig">${graph(m,b,{pts:pts4(m,b)},230,true)}</div>`};
+}
+// ---------- questions ----------
+const Q=[
+{h:'اكتب كلًّا مما يأتي على صورة عبارة جبرية أو معادلة:',t:'أقلّ مما يملك خالد بـ ٥ ريالات.',parts:[{opts:['٥ − س','س + ٥','س − ٥','٥ × س'],c:2,ex:'نفرض أن ما يملكه خالد س. «أقلّ من» معناها نطرح، فالجواب: '+E('س − ٥')}]},
+{h:'اكتب كلًّا مما يأتي على صورة عبارة جبرية أو معادلة:',t:'٤ سنوات أكبر من عمر هاني.',parts:[{opts:['ع − ٤','٤ × ع','ع ÷ ٤','ع + ٤'],c:3,ex:'نفرض أن عمر هاني ع. «أكبر من» معناها نجمع، فالجواب: '+E('ع + ٤')}]},
+{h:'اكتب كلًّا مما يأتي على صورة عبارة جبرية أو معادلة:',t:'أقلّ من هذا الارتفاع بـ ٩ سم يساوي ٥٦ سم.',parts:[{opts:['ع + ٩ = ٥٦','٩ − ع = ٥٦','٩ × ع = ٥٦','ع − ٩ = ٥٦'],c:3,ex:'نفرض أن الارتفاع ع. «أقلّ بـ ٩» نطرح ٩ من الارتفاع: '+E('ع − ٩ = ٥٦')}]},
+{h:'اكتب كلًّا مما يأتي على صورة عبارة جبرية أو معادلة:',t:'مِثلا المسافة بين المتنزّه وصندوق البريد هو ٥ كلم.',parts:[{opts:['م + ٢ = ٥','٢ × م = ٥','م ÷ ٢ = ٥','م − ٢ = ٥'],c:1,ex:'«مِثلا» يعني ضعف، أي نضرب في ٢. نفرض أن المسافة م، فالمعادلة: '+E('٢ × م = ٥')}]},
+{h:'حدائق',t:'عدد الأشجار في حديقة أقلّ بـ ٨ من عدد الأزهار فيها. إذا كان عدد الأشجار (١٦)، فاكتب معادلة لإيجاد عدد الأزهار (ز)، وحلّها.',parts:[
+ {p:'١) اختر المعادلة:',opts:['ز + ٨ = ١٦','ز − ٨ = ١٦','٨ − ز = ١٦','٨ × ز = ١٦'],c:1,ex:'الأشجار = الأزهار − ٨، والأشجار ١٦، فالمعادلة: '+E('ز − ٨ = ١٦')},
+ {p:'٢) كم عدد الأزهار؟',opts:['٨','١٦','٢٤','١٢٨'],c:2,ex:'نعكس الطرح بالجمع: ز = ١٦ + ٨ = ٢٤.<br>تحقّق: ٢٤ − ٨ = ١٦ ✓'}]},
+{h:'اختيار من متعدد',t:'إذا قسمتَ عددًا على ٨، وطرحتَ ١١ من الناتج، وكان الجواب النهائي ٤، فأيّ المعادلات التالية تعبّر عن هذه العلاقة؟ (العدد = ن)',parts:[{opts:[E('(ن − ١١) ÷ ٨ = ٤'),E('٤ = ١١ − ن ÷ ٨'),E('ن ÷ ٨ = ١١ − ٤'),E('ن ÷ ٨ − ١١ = ٤')],letters:true,c:3,ex:'نكتب الخطوات بالترتيب: نقسم ن على ٨ ← ن ÷ ٨، ثم نطرح ١١ ← ن ÷ ٨ − ١١، والناتج ٤.<br>'+E('ن ÷ ٨ − ١١ = ٤')}]},
+{h:'تحليل جداول: للأسئلة ٧ – ٩ نستعمل هذا الجدول الذي يبيّن العلاقة بين عمرَي خالد وأخته ليلى بالسنوات.',tableFig:true,t:'اكتب معادلة تمثّل العلاقة بين عمرَي خالد (س) وأخته ليلى (ص).',parts:[{opts:['ص = س + ٦','ص = ٦ × س','ص = س − ٦','ص = س + ٧'],mono:true,c:0,ex:'نقارن: ١ ← ٧ ، ٢ ← ٨ ، ٣ ← ٩. في كل مرة ص أكبر من س بـ ٦.<br>'+E('ص = س + ٦')}]},
+{h:'تحليل جداول: للأسئلة ٧ – ٩ (نفس الجدول)',tableFig:true,t:'مثّل المعادلة ص = س + ٦ بيانيًّا. أيّ الرسوم يمثّلها؟',parts:[{p:'اختر الرسم الصحيح، فهو يمرّ بالنقاط (١ ، ٧) و (٢ ، ٨) و (٣ ، ٩):',type:'graph',
+  opts:[[1,3],[1,6],[-1,6],[2,0]].map(d=>graph(d[0],d[1],{x0:0,x1:6,y0:0,y1:12,sx:1,sy:2},150,false)),c:1,
+  exHTML:()=>'النقاط من الجدول: (١ ، ٧) و (٢ ، ٨) و (٣ ، ٩) و (٤ ، ١٠) و (٥ ، ١١). نرسمها ونصل بينها بخط مستقيم.<div class="fig">'+graph(1,6,{x0:0,x1:6,y0:0,y1:12,sx:1,sy:2,pts:[[1,7],[2,8],[3,9],[4,10],[5,11]]},240,true)+'</div>'}]},
+{h:'تحليل جداول: للأسئلة ٧ – ٩ (نفس الجدول)',tableFig:true,t:'كم يصبح عمر ليلى عندما يكون عمر خالد ١٠ سنوات؟',parts:[{opts:['١٠','١٦','٤','٦'],c:1,ex:'نستعمل المعادلة ص = س + ٦. نعوّض س = ١٠:<br>'+E('ص = ١٠ + ٦ = ١٦')+'<br>عمر ليلى ١٦ سنة.'}]},
+{h:'برج الفيصلية',t:'ارتفاع برج الفيصلية ٢٦٧ م، وهو أقصر من برج المملكة بـ ٣٥ م. اكتب معادلة لإيجاد ارتفاع برج المملكة (ك)، ثم حلّها.',parts:[
+ {p:'١) اختر المعادلة:',opts:['ك + ٣٥ = ٢٦٧','٣٥ − ك = ٢٦٧','ك − ٣٥ = ٢٦٧','٣٥ × ك = ٢٦٧'],c:2,ex:'الفيصلية = المملكة − ٣٥، والفيصلية ٢٦٧، فالمعادلة: '+E('ك − ٣٥ = ٢٦٧')},
+ {p:'٢) كم ارتفاع برج المملكة؟',opts:['٢٣٢ م','٣٠٢ م','٢٦٧ م','٩٣٤٥ م'],c:1,ex:'نعكس الطرح بالجمع: ك = ٢٦٧ + ٣٥ = ٣٠٢.<br>تحقّق: ٣٠٢ − ٣٥ = ٢٦٧ ✓'}]},
+{h:'حُلّ كل معادلة مما يأتي، وتحقّق من صحة حلّك:',t:E('س + ٥ = −٨'),parts:[{opts:['س = ٣','س = −١٣','س = ١٣','س = −٣'],mono:true,c:1,ex:'نعكس الجمع بالطرح: نطرح ٥ من الطرفين.<br>'+E('س = −٨ − ٥ = −١٣')+'<br>تحقّق: −١٣ + ٥ = −٨ ✓'}]},
+{h:'حُلّ كل معادلة مما يأتي، وتحقّق من صحة حلّك:',t:E('ص − ١١ = ١٥'),parts:[{opts:['ص = ٤','ص = ٢٦','ص = −٤','ص = ١٦٥'],mono:true,c:1,ex:'نعكس الطرح بالجمع: نجمع ١١ للطرفين.<br>'+E('ص = ١٥ + ١١ = ٢٦')+'<br>تحقّق: ٢٦ − ١١ = ١٥ ✓'}]},
+{h:'حُلّ كل معادلة مما يأتي، وتحقّق من صحة حلّك:',t:E('٩ ع = −٨١'),parts:[{opts:['ع = ٩','ع = −٩','ع = −٧٢','ع = ٧٢٩'],mono:true,c:1,ex:'ع مضروبة في ٩، فنعكس الضرب بالقسمة على ٩.<br>'+E('ع = −٨١ ÷ ٩ = −٩')+'<br>تحقّق: ٩ × (−٩) = −٨١ ✓'}]},
+{h:'حُلّ كل معادلة مما يأتي، وتحقّق من صحة حلّك:',t:E('−٦ ك + ٤ = −٣٨'),parts:[{opts:['ك = −٧','ك = ٥٫٦','ك = ٧','ك = −٥٫٦'],mono:true,c:2,ex:'نحلّ على خطوتين. أولًا نطرح ٤ من الطرفين: −٦ك = −٤٢.<br>ثم نقسم على −٦: '+E('ك = −٤٢ ÷ (−٦) = ٧')+'<br>تحقّق: −٦ × ٧ + ٤ = −٤٢ + ٤ = −٣٨ ✓'}]},
+{h:'حُلّ كل معادلة مما يأتي، وتحقّق من صحة حلّك:',t:E('٣ ع − ٧ = ١٧'),parts:[{opts:['ع = ٨','ع = ٣٠٫٣','ع = ٢٤','ع = ١٠'],mono:true,c:0,ex:'أولًا نجمع ٧ للطرفين: ٣ع = ٢٤.<br>ثم نقسم على ٣: '+E('ع = ٨')+'<br>تحقّق: ٣ × ٨ − ٧ = ٢٤ − ٧ = ١٧ ✓'}]},
+{h:'حُلّ كل معادلة مما يأتي، وتحقّق من صحة حلّك:',t:E('٢ ل − ٩ = −٥'),parts:[{opts:['ل = −٧','ل = ٧','ل = ٢','ل = −٢'],mono:true,c:2,ex:'أولًا نجمع ٩ للطرفين: ٢ل = ٤.<br>ثم نقسم على ٢: '+E('ل = ٢')+'<br>تحقّق: ٢ × ٢ − ٩ = ٤ − ٩ = −٥ ✓'}]},
+{h:'فطيرة',t:'اشترك فيصل ومشعل في أكل فطيرة، فأكل فيصل قطعتين زيادة على مِثلي عدد القطع الثلاث التي أكلها مشعل. إذا تبقّى ٣ قطع، فما عدد القطع في البداية؟ (نستعمل استراتيجية الحلّ عكسيًّا)',parts:[{opts:['١١','١٤','١٧','٨'],c:1,ex:'نحسب ما أكله فيصل: مِثلا ٣ = ٦، وزيادة قطعتين = ٨ قطع.<br>نرجع من النهاية: المتبقي ٣ + فيصل ٨ + مشعل ٣ = ١٤.<br>'+E('٣ + ٨ + ٣ = ١٤')}]},
+{h:'اختيار من متعدد',t:'كعكة مستطيلة الشكل طولها ٦٠ سم. إذا احتاجت إلى (س) سم² من الكريمة لتغطية سطحها، فأيّ المعادلات الآتية تمثّل محيط الكعكة (مح)؟',parts:[{opts:[E('مح = ١٢٠ + ٢ × (س ÷ ٦٠)'),E('مح = ٦٠ + س ÷ ٦٠'),E('مح = ١٢٠ + ٢ س'),E('مح = ٦٠ + ٢ س')],letters:true,c:0,ex:'المساحة = الطول × العرض، فالعرض = س ÷ ٦٠.<br>المحيط = ٢ × الطول + ٢ × العرض = ١٢٠ + ٢ × (س ÷ ٦٠).<br>الجواب (أ).'}]},
+{h:'المستطيل',fig:'rect',t:'أوجِد مساحة المستطيل في الشكل (الطول ١٣٫٢ سم والعرض ٤٫١ سم)، ثم أوجد محيطه.',parts:[
+ {p:'١) المساحة =',opts:['٥٤٫١٢ سم²','١٧٫٣ سم²','٣٤٫٦ سم²','٥٢٫٨ سم²'],c:0,ex:'المساحة = الطول × العرض = ١٣٫٢ × ٤٫١ = ٥٤٫١٢ سم²'},
+ {p:'٢) المحيط =',opts:['٥٤٫١٢ سم','٣٤٫٦ سم','١٧٫٣ سم','٦٩٫٢ سم'],c:1,ex:'المحيط = ٢ × (الطول + العرض) = ٢ × (١٣٫٢ + ٤٫١) = ٢ × ١٧٫٣ = ٣٤٫٦ سم'}]},
+{h:'مثّل كلًّا من المعادلات الآتية بيانيًّا:',t:E('ص = س + ١'),parts:[graphPart('اختر الرسم الصحيح:','ص = س + ١',1,1,[[1,-1],[-1,1],[2,1]],1)]},
+{h:'مثّل كلًّا من المعادلات الآتية بيانيًّا:',t:E('ص = ٢ س'),parts:[graphPart('اختر الرسم الصحيح:','ص = ٢ س',2,0,[[-2,0],[0.5,0],[2,1]],3)]},
+{h:'مثّل كلًّا من المعادلات الآتية بيانيًّا:',t:E('ص = ٢ س − ٣'),parts:[graphPart('اختر الرسم الصحيح:','ص = ٢ س − ٣',2,-3,[[2,3],[-2,-3],[-2,3]],0)]},
+{h:'مثّل كلًّا من المعادلات الآتية بيانيًّا:',t:E('ص = − س + ١'),parts:[graphPart('اختر الرسم الصحيح:','ص = −س + ١',-1,1,[[1,1],[-1,-1],[1,-1]],2)]},
+{h:'ترفيه',t:'ثمن تذكرة الدخول لحضور مباراة كرة قدم ٢٠ ريالًا. تمثّل المعادلة ث = ٢٠ × ع الثمن الإجمالي (ث) لـ (ع) من التذاكر. أيّ الجداول يجد الثمن الإجمالي لـ ١ ، ٢ ، ٣ ، ٤ من التذاكر؟',parts:[{type:'table',
+  opts:[[[20,20,20,20]],[[21,22,23,24]],[[20,40,60,80]],[[20,30,40,50]]].map(r=>tbl([1,2,3,4].map(ar),r[0].map(ar),'ع','ث')),c:2,
+  exHTML:()=>E('ث = ٢٠ × ع')+'<br>ع = ١ ← ٢٠ ، ع = ٢ ← ٤٠ ، ع = ٣ ← ٦٠ ، ع = ٤ ← ٨٠<div class="fig">'+graph(20,0,{x0:0,x1:5,y0:0,y1:100,sx:1,sy:20,pts:[[1,20],[2,40],[3,60],[4,80]]},240,true)+'</div>نمثّل النقاط (١ ، ٢٠) و (٢ ، ٤٠) و (٣ ، ٦٠) و (٤ ، ٨٠) بيانيًّا، وتقع على خط مستقيم.'}]},
+];
+const N=Q.length,KEY='ch3test_v1';
+const app=document.getElementById('app');
+let S=load()||{name:'',res:{},started:false};
+let queue=[],qi=0,pi=0,mode='main',partOk=[];
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function figHTML(q){
+  let s='';
+  if(q.tableFig)s+=tbl([1,2,3,4,5].map(ar),[7,8,9,10,11].map(ar),'عمر خالد (س)','عمر ليلى (ص)');
+  if(q.fig==='rect')s+=`<div class="fig"><svg viewBox="0 0 290 120" width="290"><rect x="20" y="15" width="210" height="65" fill="#7fd6a0" stroke="#0c8f5b" stroke-width="3"/><text x="125" y="105" font-size="20" text-anchor="middle" font-weight="900">${ar('13.2')} سم</text><text x="236" y="52" font-size="18" font-weight="900" fill="#12332a">${ar('4.1')}</text></svg><div class="mini">الطول ${ar('13.2')} سم ، العرض ${ar('4.1')} سم</div></div>`;
+  return s;
+}
+function home(){
+  const done=Object.keys(S.res).length;
+  app.innerHTML=`<div class="card"><div class="qt">أهلًا بك! هذا اختبار سهل على الفصل ٣ (${ar(N)} سؤالًا).</div>
+  <p class="mini" style="font-size:18px">اختر الإجابة وستعرف فورًا هل هي صحيحة، ثم ترى الحلّ بخطوات بسيطة.</p>
+  <input class="name" id="nm" placeholder="اكتب اسمك هنا" value="${S.name||''}">
+  <button class="btn green" id="go">${done?'أكمل من حيث توقفت':'ابدأ الاختبار'}</button>
+  ${done?'<button class="btn ghost" id="rs">ابدأ من جديد</button>':''}</div>`;
+  document.getElementById('go').onclick=()=>{S.name=document.getElementById('nm').value.trim();save();start()};
+  if(done)document.getElementById('rs').onclick=()=>{if(confirm('هل تريد مسح نتيجتك والبدء من جديد؟')){S={name:document.getElementById('nm').value.trim(),res:{}};save();home()}};
+}
+function start(){
+  queue=[];for(let i=0;i<N;i++)if(!(i in S.res))queue.push(i);
+  if(!queue.length){finish();return}
+  mode='main';qi=0;show();
+}
+function show(){
+  const i=queue[qi],q=Q[i];pi=0;partOk=[];
+  renderPart();
+}
+function renderPart(){
+  const i=queue[qi],q=Q[i],p=q.parts[pi];
+  const answered=Object.keys(S.res).length;
+  const pct=Math.round(answered/N*100);
+  const letters=['أ','ب','ج','د'];
+  const isG=p.type==='graph'||p.type==='table';
+  let h=`<div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>السؤال ${ar(i+1)} من ${ar(N)}</span><span>أُنجز: ${ar(answered)}</span></div>
+  <div class="card"><div class="head">${q.h}</div>`;
+  if(q.tableFig)h+=figHTML(q);
+  h+=`<div class="qt"><span class="qn">${ar(i+1)}</span>${q.t?q.t:''}</div>`;
+  if(q.fig)h+=figHTML(q);
+  if(p.p)h+=`<div class="qt" style="margin-top:8px">${p.p}</div>`;
+  h+=`<div class="opts ${p.type==='graph'?'g':''}" id="opts">`;
+  p.opts.forEach((o,k)=>{
+    const lab=p.letters?`<span class="l">${letters[k]}</span>`:(isG?`<span class="l">${letters[k]}</span>`:'');
+    const txt=(p.mono||(!isG&&!p.letters&&!/</.test(o)&&/[=+−×÷]/.test(o)))&&!/</.test(o)?E(o):o;
+    h+=`<button class="opt" data-k="${k}">${lab}${txt}</button>`;
+  });
+  h+='</div><div id="fb"></div></div>';
+  app.innerHTML=h;window.scrollTo(0,0);
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+}
+function choose(k){
+  const i=queue[qi],q=Q[i],p=q.parts[pi],ok=k===p.c;partOk.push(ok);
+  const bs=document.querySelectorAll('.opt');
+  bs.forEach((b,j)=>{b.classList.add('dis');if(j===p.c)b.classList.add('ok');else if(j===k)b.classList.add('bad')});
+  const ex=p.exHTML?p.exHTML():p.ex;
+  const last=pi===q.parts.length-1;
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b class="t">${ok?'✅ أحسنت! إجابة صحيحة':'❌ ليست صحيحة، لا بأس'}</b>${ex}</div><button class="btn" id="nx">${last?(qi===queue.length-1?'عرض النتيجة':'السؤال التالي'):'الخطوة التالية'}</button>`;
+  document.getElementById('nx').onclick=()=>{
+    if(!last){pi++;renderPart();return}
+    S.res[i]=partOk.every(Boolean)?1:0;save();
+    if(qi===queue.length-1)finish();else{qi++;show()}
+  };
+  document.getElementById('nx').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function finish(){
+  const sc=Object.values(S.res).filter(v=>v===1).length;
+  const wrong=Object.keys(S.res).filter(k=>S.res[k]===0).map(Number);
+  const pct=Math.round(sc/N*100);
+  const msg=pct>=90?'ممتاز! أنت بطل الفصل ٣ 🏆':pct>=75?'عمل رائع! استمر 👏':pct>=50?'جيد، وبقليل من المراجعة ستصل للامتياز 💪':'لا تقلق، راجع أخطاءك وأعد المحاولة، وستتحسن 🌱';
+  app.innerHTML=`<div class="card"><div class="stars">${pct>=75?'⭐⭐⭐':pct>=50?'⭐⭐':'⭐'}</div>
+  <div class="qt" style="text-align:center">${S.name?'أحسنت يا '+S.name+'!':'انتهى الاختبار!'}</div>
+  <div class="big">${ar(sc)} / ${ar(N)}</div><div class="qt" style="text-align:center">${ar(pct)}٪</div>
+  <p class="qt" style="text-align:center">${msg}</p>
+  <p class="mini" style="text-align:center;font-size:18px">شكرًا لك على إكمال الاختبار.<br>معلم المادة: عبدالرحمن الغزالي</p>
+  ${wrong.length?`<button class="btn green" id="rv">راجع أخطائي (${ar(wrong.length)})</button>`:''}
+  <button class="btn ghost" id="rs2">ابدأ من جديد</button></div>`;
+  if(wrong.length)document.getElementById('rv').onclick=()=>{queue=wrong.slice();qi=0;wrong.forEach(k=>delete S.res[k]);save();show()};
+  document.getElementById('rs2').onclick=()=>{S.res={};save();home()};
+}
+home();
+</script>
+</body>
+</html>
